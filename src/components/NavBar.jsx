@@ -7,9 +7,10 @@ import notification from "../assets/Notification.png";
 import bell from "../assets/bell-01.png";
 import Add from "../assets/Plus.png";
 import profile from "../assets/Ellipse 1.png";
+import { Link } from "react-router-dom";
 
 const NavBar = () => {
-  const [isCollapsed, setIsCollapsed] = useState();
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const toggleCollapse = () => {
     setIsCollapsed(!isCollapsed);
   };
@@ -21,7 +22,7 @@ const NavBar = () => {
         }  px-[24px] pt-[8px] pb-[48px] bg-[#FFFFFF] border fixed h-screen`}
       >
         <div className="flex items-center justify-between py-[21px]">
-          {/* <img src={wahala} alt="" /> */}
+          {!isCollapsed && <img src={wahala} alt="" />}
           <div onClick={toggleCollapse} className="cursor-pointer">
             {isCollapsed ? (
               <img src={right} alt="collapsed icon " />
@@ -53,14 +54,17 @@ const NavBar = () => {
             )}
           </div>
 
-          <div className="flex gap-[8px] py-[8px] px-[16px] items-center">
-            <img src={Add} alt="" />
-            {!isCollapsed && (
-              <p className="font-normal text-[16px] text-[#8A8A8A]">
-                Add New Post
-              </p>
-            )}
-          </div>
+          <Link to="/create">
+            {" "}
+            <div className="flex gap-[8px] py-[8px] px-[16px] items-center">
+              <img src={Add} alt="" />
+              {!isCollapsed && (
+                <p className="font-normal text-[16px] text-[#8A8A8A]">
+                  Add New Post
+                </p>
+              )}
+            </div>
+          </Link>
 
           <div className="flex gap-[8px] py-[8px] px-[16px] items-center">
             <img src={profile} alt="" />
